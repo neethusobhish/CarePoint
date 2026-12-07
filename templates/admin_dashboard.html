@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CarePoint Clinic | Admin Dashboard</title>
+  <link rel="stylesheet" href="/static/css/admin.css">
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#"><span class="brand-icon">✚</span><span>CarePoint<small>CLINIC</small></span></a>
+      <div class="menu-label">ADMIN MENU</div>
+      <nav class="side-nav">
+        <a class="nav-link active" href="#overview" data-section="overview"><span>▦</span> Dashboard</a>
+        <a class="nav-link" href="#staff" data-section="staff"><span>♙</span> Staff Management</a>
+        <a class="nav-link" href="#patients" data-section="patients"><span>♡</span> Patients</a>
+        <a class="nav-link" href="#appointments" data-section="appointments"><span>▣</span> Appointments</a>
+        <a class="nav-link" href="#specialities" data-section="specialities"><span>✚</span> Specialities</a>
+        <a class="nav-link" href="#reports" data-section="reports"><span>▤</span> Reports</a>
+        <a class="nav-link" href="#settings" data-section="settings"><span>⚙</span> Settings</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="user-mini"><span class="avatar">AD</span><span><b>Admin User</b><small>Administrator</small></span></div>
+        <a href="#" class="logout">↪ &nbsp; Logout</a>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="top-left">
+          <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">☰</button>
+          <div><div class="breadcrumb">CAREPOINT CLINIC <span>/</span> ADMIN</div><h1 id="pageTitle">Admin Dashboard</h1></div>
+        </div>
+        <div class="top-right"><span class="today" id="today"></span><span class="avatar small-avatar">AD</span><div class="top-user"><b>Admin User</b><small>Administrator</small></div></div>
+      </header>
+
+      <div class="content">
+        <section class="view active" id="overview">
+          <div class="welcome-row"><div><h2>Good morning, Admin</h2><p>Here is what's happening at your clinic today.</p></div><button class="primary-btn" data-toast="Add staff form can be connected here.">＋ Add New Staff</button></div>
+          <div class="stats">
+            <article class="stat-card"><div class="stat-top"><span>Total Patients</span><span class="stat-icon">♡</span></div><strong>1,248</strong><small>Registered patients</small></article>
+            <article class="stat-card"><div class="stat-top"><span>Doctors</span><span class="stat-icon">✚</span></div><strong>18</strong><small>Active doctors</small></article>
+            <article class="stat-card"><div class="stat-top"><span>Appointments Today</span><span class="stat-icon">▣</span></div><strong>36</strong><small>Scheduled visits</small></article>
+            <article class="stat-card"><div class="stat-top"><span>Clinic Staff</span><span class="stat-icon">♙</span></div><strong>42</strong><small>Across all roles</small></article>
+          </div>
+          <div class="main-grid">
+            <section class="panel">
+              <div class="panel-heading"><div><h3>Recent Appointments</h3><p>Today's outpatient visits</p></div><button class="light-btn" data-section-link="appointments">View all</button></div>
+              <div class="table-scroll"><table><thead><tr><th>Patient</th><th>Doctor</th><th>Time</th><th>Status</th></tr></thead><tbody>
+                <tr><td><b>Maya Thomas</b><small>PT-1001</small></td><td>Dr. Aisha Rahman</td><td>09:00 AM</td><td><span class="status confirmed">Confirmed</span></td></tr>
+                <tr><td><b>Ahmed Ali</b><small>PT-1002</small></td><td>Dr. Omar Khalid</td><td>09:30 AM</td><td><span class="status waiting">Waiting</span></td></tr>
+                <tr><td><b>Noah James</b><small>PT-1003</small></td><td>Dr. Sara Thomas</td><td>10:15 AM</td><td><span class="status completed">Completed</span></td></tr>
+                <tr><td><b>Priya Nair</b><small>PT-1004</small></td><td>Dr. Aisha Rahman</td><td>11:00 AM</td><td><span class="status confirmed">Confirmed</span></td></tr>
+              </tbody></table></div>
+            </section>
+            <section class="panel">
+              <div class="panel-heading"><div><h3>Quick Actions</h3><p>Common admin tasks</p></div></div>
+              <div class="quick-actions">
+                <button data-section-link="staff"><span>♙</span><b>Manage Staff</b><i>→</i></button>
+                <button data-section-link="patients"><span>♡</span><b>View Patients</b><i>→</i></button>
+                <button data-section-link="appointments"><span>▣</span><b>Appointments</b><i>→</i></button>
+                <button data-section-link="reports"><span>▤</span><b>View Reports</b><i>→</i></button>
+              </div>
+              <div class="notice"><b>Clinic reminder</b><p>Review staff schedules and confirm that appointment availability is up to date.</p></div>
+            </section>
+          </div>
+          <section class="panel lower-panel"><div class="panel-heading"><div><h3>Staff Overview</h3><p>Sample staff distribution by role</p></div><button class="light-btn" data-section-link="staff">Manage staff</button></div>
+            <div class="staff-summary"><div><span class="role-dot"></span><b>Doctors</b><strong>18</strong></div><div><span class="role-dot"></span><b>Receptionists</b><strong>10</strong></div><div><span class="role-dot"></span><b>Medical Coders</b><strong>8</strong></div><div><span class="role-dot"></span><b>Other Staff</b><strong>6</strong></div></div>
+          </section>
+        </section>
+       
+
+
+         <!-- staff management -->
+        <section class="view" id="staff">
+            <div class="section-title">
+                <div>
+                    <h2>Staff Management</h2>
+                    <p>Manage clinic employees and their roles.</p>
+                </div>
+                <button class="primary-btn" data-toast="Add staff form can be connected here.">＋ Add Staff</button>
+            </div>
+            <section class="panel">
+                <div class="panel-heading">
+                    <h3>Staff Directory</h3>
+                    <input class="search" placeholder="Search staff..." data-filter="staffTable">
+                </div><div class="table-scroll">
+                    <table id="staffTable">
+                        <thead>
+                            <tr><th>Staff member</th><th>Role</th><th>Department</th><th>Status</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Dr. Aisha Rahman</td>
+                                <td>Doctor</td>
+                                <td>General Medicine</td>
+                                <td><span class="status confirmed">Active</span></td>
+                            </tr>
+                            <tr>
+                                <td>Dr. Omar Khalid</td>
+                                <td>Doctor</td>
+                                <td>Paediatrics</td>
+                                <td><span class="status confirmed">Active</span></td>
+                            </tr>
+                            <tr>
+                                <td>Lina George</td>
+                                <td>Receptionist</td>
+                                <td>Front Desk</td>
+                                <td><span class="status confirmed">Active</span></td>
+                            </tr>
+                            <tr>
+                                <td>Samir Khan</td>
+                                <td>Medical Coder</td>
+                                <td>Medical Coding</td>
+                                <td><span class="status waiting">On leave</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section></section>
+        <!-- staff management -->
+
+
+        <!-- patients management  -->
+        <section class="view" id="patients">
+            <div class="section-title">
+                <div>
+                    <h2>Patients</h2>
+                    <p>View registered outpatient clinic patients.</p>
+                </div>
+                <button class="primary-btn" data-toast="Patient registration is a demo placeholder.">＋ Add Patient</button>
+            </div>
+            <section class="panel">
+                <div class="panel-heading">
+                    <h3>Patient Directory</h3>
+                    <input class="search" placeholder="Search patients..." data-filter="patientTable">
+                </div>
+                <div class="table-scroll">
+                    <table id="patientTable">
+                        <thead>
+                            <tr>
+                                <th>Patient ID</th>
+                                <th>Name</th>
+                                <th>Phone</th>
+                                <th>Last Visit</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>PT-1001</td>
+                                <td>Maya Thomas</td>
+                                <td>050 000 0001</td>
+                                <td>04 Dec 2026</td>
+                                <td><span class="status confirmed">Active</span></td>
+                            </tr>
+                            <tr>
+                                <td>PT-1002</td>
+                                <td>Ahmed Ali</td>
+                                <td>050 000 0002</td>
+                                <td>03 Dec 2026</td>
+                                <td><span class="status confirmed">Active</span></td>
+                            </tr>
+                            <tr>
+                                <td>PT-1003</td>
+                                <td>Noah James</td>
+                                <td>050 000 0003</td>
+                                <td>02 Dec 2026</td>
+                                <td><span class="status confirmed">Active</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </section>
+        <!-- patients management  -->
+
+        <!-- appointments management -->
+        <section class="view" id="appointments">
+            <div class="section-title">
+                <div>
+                    <h2>Appointments</h2>
+                    <p>Monitor scheduled outpatient consultations.</p>
+                </div>
+                <button class="primary-btn" data-toast="Appointment creation is a demo placeholder.">＋ New Appointment</button>
+            </div>
+            <section class="panel">
+                <div class="panel-heading">
+                    <h3>Appointment List</h3>
+                    <input class="search" placeholder="Search appointments..." data-filter="appointmentTable">
+                </div>
+                <div class="table-scroll">
+                    <table id="appointmentTable">
+                        <thead>
+                            <tr>
+                                <th>Patient</th>
+                                <th>Doctor</th>
+                                <th>Date</th>
+                                <th>Time</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Maya Thomas</td>
+                                <td>Dr. Aisha Rahman</td>
+                                <td>04 Dec 2026</td>
+                                <td>09:00 AM</td>
+                                <td><span class="status confirmed">Confirmed</span></td>
+                            </tr>
+                            <tr>
+                                <td>Ahmed Ali</td>
+                                <td>Dr. Omar Khalid</td>
+                                <td>04 Dec 2026</td>
+                                <td>09:30 AM</td>
+                                <td><span class="status waiting">Waiting</span></td>
+                            </tr>
+                            <tr>
+                                <td>Noah James</td>
+                                <td>Dr. Sara Thomas</td>
+                                <td>04 Dec 2026</td>
+                                <td>10:15 AM</td>
+                                <td><span class="status completed">Completed</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </section>
+        <!-- appointments management -->
+
+
+
+        <!-- specialities management -->
+        <section class="view" id="specialities">
+            <div class="section-title">
+                <div>
+                    <h2>Specialities</h2>
+                    <p>Clinic outpatient departments and services.</p>
+                </div>
+                <button class="primary-btn" data-toast="Add speciality form can be connected here.">＋ Add Speciality</button>
+            </div>
+            <div class="speciality-grid">
+                <article class="speciality-card">
+                    <span>✚</span><b>General Medicine</b><small>3 doctors</small>
+                </article>
+                <article class="speciality-card">
+                    <span>♡</span><b>Paediatrics</b><small>2 doctors</small>
+                </article>
+                <article class="speciality-card">
+                    <span>✧</span><b>Dermatology</b><small>2 doctors</small>
+                </article>
+                <article class="speciality-card">
+                    <span>⌁</span><b>Cardiology</b><small>2 doctors</small>
+                </article>
+                <article class="speciality-card">
+                    <span>☼</span><b>Gynaecology</b><small>3 doctors</small>
+                </article>
+                <article class="speciality-card">
+                    <span>⌖</span><b>Orthopaedics</b><small>2 doctors</small>
+                </article>
+            </div>
+        </section>
+
+        <!-- specialities management -->
+
+
+        <!-- reports -->
+        <section class="view" id="reports">
+            <div class="section-title">
+                <div>
+                    <h2>Reports</h2>
+                    <p>Simple clinic activity summary.</p>
+                </div>
+                <button class="light-btn" data-toast="Report export can be added later.">Export report</button>
+            </div>
+            <div class="stats">
+                <article class="stat-card">
+                    <span>Appointments this month</span>
+                    <strong>486</strong>
+                    <small>Sample figure</small>
+                </article>
+                <article class="stat-card">
+                    <span>New patients</span>
+                    <strong>124</strong>
+                    <small>Sample figure</small>
+                </article>
+                <article class="stat-card">
+                    <span>Completed visits</span>
+                    <strong>412</strong>
+                    <small>Sample figure</small>
+                </article>
+                <article class="stat-card">
+                    <span>Cancelled visits</span>
+                    <strong>18</strong>
+                    <small>Sample figure</small>
+                </article>
+            </div>
+            <section class="panel">
+                <h3>Monthly activity</h3>
+                <p class="muted">Connect this section to your real clinic reporting data when ready.</p>
+                <div class="bar-chart">
+                    <span style="height:42%"></span>
+                    <span style="height:60%"></span>
+                    <span style="height:52%"></span>
+                    <span style="height:78%"></span>
+                    <span style="height:66%"></span>
+                    <span style="height:92%"></span>
+                </div>
+                <div class="chart-labels">
+                    <span>Jul</span>
+                    <span>Aug</span>
+                    <span>Sep</span>
+                    <span>Oct</span>
+                    <span>Nov</span>
+                    <span>Dec</span>
+                </div >
+            </section >
+        </section >
+        <!-- reports -->
+
+        <!-- settings -->
+        <section class="view" id="settings">
+            <div class="section-title">
+                <div >
+                    <h2>Settings</h2 >
+                    <p > Basic clinic information and preferences.</p >
+                </div >
+            </div >
+            <section class="panel settings-panel" >
+                <h3 > Clinic information </h3 >
+                <label > Clinic name<input value="CarePoint Clinic"></label >
+                <label > Contact number<input value="+971 00 000 0000"></label >
+                <label > Clinic email<input value="info@carepoint.example"></label >
+               <label>Clinic address<textarea rows="3">Add your clinic address here</textarea></label>
+               <button class="primary-btn" data-toast="Settings saved in this demo only.">Save changes</button>
+            </section>
+        </section>
+        <!-- settings -->
+
+
+      </div >
+    </main>
+  </div>
+  <div class="toast" id="toast"></div>
+  <script src="/static/js/admin.js"></script>
+</body>
+</html>

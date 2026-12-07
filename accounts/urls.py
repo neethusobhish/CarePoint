@@ -8,6 +8,7 @@ urlpatterns = [
     path('add-specialization',add_specialization,name='add_specialization'),
     path('doctor-register',doctor_register,name='doctor_register'),
     path('dashboard',dashboard,name='dashboard'),
+    path('admin-dashboard',admin_dashboard,name='admin_dashboard'),
     path('doctor-dashboard',doctor_dashboard,name='doctor_dashboard'),
     path('patient-dashboard',patient_dashboard,name='patient_dashboard'),
 ]

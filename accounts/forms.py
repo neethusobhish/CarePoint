@@ -1,5 +1,5 @@
 from django import forms
-from .models import CustomUser,PatientProfile,DoctorProfile,Booking, Specialization
+from .models import CustomUser, Department,PatientProfile,DoctorProfile,Booking, Specialization
 from django.contrib.auth.forms import UserCreationForm
 
 
@@ -18,6 +18,10 @@ class PatientProfileForm(forms.ModelForm):
         model = PatientProfile
         exclude = ['user']
 
+class DepartmentForm(forms.ModelForm):
+    class Meta:
+        model = Department
+        fields = '__all__'
 
 class SpecializationForm(forms.ModelForm):
     class Meta:
