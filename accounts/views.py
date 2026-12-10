@@ -1,7 +1,7 @@
 from django.shortcuts import get_object_or_404, render,redirect
 from django.contrib import messages
 from django.views.decorators.http import require_POST
-from django.http import HttpResponse
+from django.http import HttpResponse, request
 from django.contrib.auth import authenticate,login,logout
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.decorators import user_passes_test
@@ -14,6 +14,8 @@ from .forms import RegUserForm,PatientProfileForm,SpecializationForm,DoctorProfi
 
 # login
 def loginpage(request):
+    if request.user.is_authenticated:
+        return redirect(dashboard)
     if request.method == 'POST':
         username = request.POST.get('username')
         password = request.POST.get('password')
@@ -43,7 +45,7 @@ def patient_register(request):
             return redirect(dashboard)
     else:
         form = RegUserForm()
-    return render(request, 'patient_register.html', {'form':form})
+    return render(request, 'form_page.html', {'form':form, 'page_title': 'Patient Registration'})
 
 
 # doctor register
@@ -86,15 +88,6 @@ def admin_required(view):
         ),
         login_url='loginpage'
     )(view)
-
-
-
-def doctor_required(view):
-    return user_passes_test(
-        lambda u: u.is_authenticated and u.role == 'doctor',
-        login_url='loginpage'
-    )(view)
-
 
 
 
@@ -170,15 +163,47 @@ def admin_specialization_add(request):
         return redirect('admin_dashboard')
     return render(request, 'form_page.html', {'form': form, 'page_title': 'Add specialization'})
 
+
+
+def doctor_required(view):
+    return user_passes_test(
+        lambda u: u.is_authenticated and u.role == 'doctor',
+        login_url='loginpage'
+    )(view)
+
+
 # doctor dashboard
-@login_required(login_url='loginpage')
+@doctor_required
 def doctor_dashboard(request):
-    if request.user.role != 'doctor':
-        return redirect(loginpage)
-    else:
-        doctor_profile = DoctorProfile.objects.get(user=request.user)
-        bookings = Booking.objects.filter(doctor=doctor_profile)
-        return render(request, 'doctor_dashboard.html', {'doctor_profile': doctor_profile, 'bookings': bookings})
+    bookings = Booking.objects.filter(doctor=request.user).select_related('patient').order_by('date')
+    profile = DoctorProfile.objects.filter(user=request.user).select_related('department', 'specialization').first()
+    context = {'doctor_profile': profile, 'bookings': bookings,
+               'pending_count': bookings.filter(book_status='pending').count(),
+               'approved_count': bookings.filter(book_status='approved').count(),
+               'patient_count': bookings.values('patient_id').distinct().count()}
+    return render(request, 'doc/home.html', context)
+
+
+
+@doctor_required
+def doctor_profile_edit(request):
+    profile = get_object_or_404(DoctorProfile, user=request.user)
+    form = DoctorProfileForm(request.POST or None, request.FILES or None, instance=profile)
+    if request.method == 'POST' and form.is_valid():
+        form.save(); messages.success(request, 'Your profile has been updated.'); return redirect('doctor_dashboard')
+    return render(request, 'form_page.html', {'form': form, 'page_title': 'Update doctor profile'})
+
+
+@doctor_required
+@require_POST
+def doctor_booking_status(request, booking_id):
+    booking = get_object_or_404(Booking, pk=booking_id, doctor=request.user)
+    status = request.POST.get('status')
+    if status in {'approved', 'rejected'}:
+        booking.book_status = status
+        booking.save(update_fields=['book_status'])
+        messages.success(request, f'Appointment {status}.')
+    return redirect('doctor_dashboard')
 
 # patient dashboard
 @login_required(login_url='loginpage')

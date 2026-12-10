@@ -14,5 +14,7 @@ urlpatterns = [
     path('admin-department-add',admin_department_add,name='admin_department_add'),
     path('admin-specialization-add',admin_specialization_add,name='admin_specialization_add'),
     path('doctor-dashboard',doctor_dashboard,name='doctor_dashboard'),
+    path('doctor-profile-edit',doctor_profile_edit,name='doctor_profile_edit'),
+    path('doctor-booking-status/<int:booking_id>/', doctor_booking_status, name='doctor_booking_status'),
     path('patient-dashboard',patient_dashboard,name='patient_dashboard'),
 ]

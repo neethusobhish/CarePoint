@@ -1,0 +1,89 @@
+{% extends 'adm/base.html' %}
+{% block title %}Doctor dashboard | CarePoint{% endblock %}{% block content %}
+<div class="page-heading">
+    <div>
+        <p class="eyebrow">CLINICAL WORKSPACE</p>
+        <h1>Welcome, Dr. {{ request.user.get_full_name|default:request.user.username }}</h1>
+        <p>Your appointments and daily practice overview.</p>
+    </div>
+    <a class="btn" href="{% url 'doctor_profile_edit' %}">Edit profile</a>
+</div>
+{% if doctor_profile %}
+<div class="profile-strip">
+    <div>
+        <b>{{ doctor_profile.specialization }}</b>
+        <span>{{ doctor_profile.department }}</span>
+    </div>
+    <div>
+        <b>License</b>
+        <span>{{ doctor_profile.license_number|default:'Not provided' }}</span>
+    </div>
+    <div>
+        <b>Consultation fee</b>
+        <span>AED {{ doctor_profile.consultaion_fee }}</span>
+    </div>
+    <div>
+        <b>Schedule</b>
+        <span>{{ doctor_profile.available_days|default:'Not set' }} · {{ doctor_profile.available_time|default:'Not set' }}</span>
+    </div>
+</div>
+{% else %}
+<div class="message warning">Your doctor profile has not been created yet. Please contact the administrator.</div>
+{% endif %}
+<div class="stats">
+    <article>
+        <span>My appointments</span>
+        <strong>{{ bookings.count }}</strong>
+    </article>
+    <article>
+        <span>Pending requests</span>
+        <strong>{{ pending_count }}</strong>
+    </article>
+    <article>
+        <span>Approved</span>
+        <strong>{{ approved_count }}</strong>
+    </article>
+    <article>
+        <span>Unique patients</span>
+        <strong>{{ patient_count }}</strong>
+    </article>
+</div>
+<section class="panel">
+    <div class="panel-head">
+        <div>
+            <h2>My appointments</h2>
+            <p>Approve or reject appointment requests assigned to you.</p>
+        </div>
+    </div>
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Patient</th>
+                    <th>Date</th>
+                    <th>Symptoms / reason</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for b in bookings %}
+                <tr>
+                    <td>{{ b.patient.get_full_name|default:b.patient.username }}<small>{{ b.patient.email }}</small></td>
+                    <td>{{ b.date|date:'D, d M Y' }}</td>
+                    <td>{{ b.symptoms|default:'—'|truncatechars:90 }}</td>
+                    <td><span class="status {{ b.book_status }}">{{ b.book_status|title }}</span></td>
+                    <td>{% if b.book_status == 'pending' %}<div class="action-links"><form method="post" action="{% url 'doctor_booking_status' b.id %}">{% csrf_token %}<input type="hidden" name="status" value="approved"><button class="btn small" type="submit">Approve</button></form><form method="post" action="{% url 'doctor_booking_status' b.id %}">{% csrf_token %}<input type="hidden" name="status" value="rejected"><button class="btn small danger" type="submit">Reject</button></form></div>{% else %}<span class="muted">No action required</span>{% endif %}</td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="5" class="empty">
+                        You have no appointments assigned yet.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}
