@@ -1,7 +1,21 @@
-<form method="post">
-    {%csrf_token%}
-    
-    {{form}}
-    <input type="submit" value="register">
+ {% extends 'base.html' %}
 
-</form>
+
+{% block content%} 
+ <div class="page-heading">
+    <div><p class="eyebrow">CAREPOINT</p>
+        <h1>{{ page_title }}</h1>
+        <p>Enter the information below and save your changes.</p>
+    </div>
+    <a class="btn secondary" href="#">Back</a>
+</div>
+<section class="panel form-panel">
+    <form method="post">
+        {%csrf_token%}
+        
+        {{form}}
+        <input class="btn" type="submit" value="register">
+
+    </form>
+</section>
+{% endblock %}

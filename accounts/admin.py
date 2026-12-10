@@ -6,3 +6,6 @@ admin.site.register(CustomUser)
 admin.site.register(PatientProfile)
 admin.site.register(DoctorProfile)
 admin.site.register(Booking)
+admin.site.register(Specialization)
+admin.site.register(Department)
+

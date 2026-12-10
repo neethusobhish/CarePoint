@@ -1,0 +1,176 @@
+{% extends 'adm/base.html' %}
+{% block title %}Admin dashboard | CarePoint{% endblock %}{% block content %}
+<div class="page-heading">
+    <div>
+        <p class="eyebrow">HOSPITAL MANAGEMENT</p>
+        <h1>Admin dashboard</h1>
+        <p>Manage your clinic operations, staff and appointments.</p>
+    </div><a class="btn" href="{% url 'admin_doctor_add' %}">＋ Add doctor</a>
+</div>
+<div class="stats">
+    <article>
+        <span>Total doctors</span><strong>{{ doctor_count }}</strong>
+    </article>
+    <article>
+        <span>Registered patients</span><strong>{{ patient_count }}</strong>
+    </article>
+    <article>
+        <span>Appointments</span><strong>{{ booking_count }}</strong>
+    </article>
+    <article>
+        <span>Awaiting action</span><strong>{{ pending_count }}</strong>
+    </article>
+</div>
+<section class="panel">
+    <div class="panel-head">
+        <div>
+            <h2>Appointment management</h2><p>Review and update appointment requests.</p>
+        </div>
+    </div>
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Patient</th>
+                    <th>Doctor</th>
+                    <th>Date</th>
+                    <th>Symptoms</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for b in bookings %}
+                <tr>
+                    <td>{{ b.patient.get_full_name|default:b.patient.username }}</td>
+                    <td>Dr. {{ b.doctor.get_full_name|default:b.doctor.username }}</td>
+                    <td>{{ b.date|date:'d M Y' }}</td><td>{{ b.symptoms|truncatechars:55 }}</td>
+                    <td><span class="status {{ b.book_status }}">{{ b.get_book_status_display|default:b.book_status|title }}</span></td>
+                    <td>
+                        <form class="inline-form" method="post" action="{% url 'admin_booking_status' b.id %}">
+                            {% csrf_token %}
+                            <select name="status">
+                                <option value="pending" {% if b.book_status == 'pending' %}selected{% endif %}>Pending</option>
+                                <option value="approved" {% if b.book_status == 'approved' %}selected{% endif %}>Approved</option>
+                                <option value="rejected" {% if b.book_status == 'rejected' %}selected{% endif %}>Rejected</option>
+                            </select>
+                            <button class="btn small" type="submit">Save</button>
+                        </form>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="6" class="empty">No appointments yet.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<div class="columns">
+    <section class="panel">
+        <div class="panel-head">
+            <div>
+                <h2>Doctor directory</h2>
+                <p>Staff profiles and availability.</p>
+            </div>
+            <a href="{% url 'admin_doctor_add' %}" class="text-link">Add doctor</a>
+        </div>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Doctor</th>
+                        <th>Department</th>
+                        <th>Specialization</th>
+                        <th>Availability</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for d in doctors %}
+                    <tr>
+                        <td>Dr. {{ d.user.get_full_name|default:d.user.username }}
+                            <small>{{ d.license_number|default:'License not entered' }}</small>
+                        </td>
+                        <td>{{ d.department|default:'—' }}</td>
+                        <td>{{ d.specialization|default:'—' }}</td>
+                        <td><span class="status {% if d.is_available %}approved{% else %}rejected{% endif %}">{% if d.is_available %}Available{% else %}Unavailable{% endif %}</span></td>
+                        <td>
+                            <form method="post" action="{% url 'admin_toggle_doctor' d.id %}">
+                                {% csrf_token %}
+                                <button class="btn small secondary" type="submit">Toggle</button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="5" class="empty">No doctor profiles found.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section class="panel">
+        <div class="panel-head">
+            <div>
+                <h2>Patients</h2>
+                <p>Recently registered patient profiles.</p>
+            </div>
+
+        </div>
+
+        <div class="simple-list">
+            {% for p in patients|slice:':8' %}
+            <div><b>{{ p.user.get_full_name|default:p.user.username }}</b><span>{{ p.user.email }}</span></div>
+
+            {% empty %}
+            <p class="empty">No patients registered.</p>
+
+            {% endfor %}
+        </div>
+
+    </section>
+
+</div>
+
+<div class="columns">
+
+    <section class="panel">
+
+        <div class="panel-head">
+
+            <div>
+
+                <h2>Departments & specializations</h2>
+
+                <p>Organize clinical services.</p>
+
+            </div>
+
+        </div>
+
+        <div class="action-links">
+
+            <a class="btn secondary" href="{% url 'admin_department_add' %}">＋ Department</a>
+
+            <a class="btn secondary" href="{% url 'admin_specialization_add' %}">＋ Specialization</a>
+
+        </div>
+
+        {% for dep in departments %}
+
+        <div class="list-row">
+            <b>{{ dep.name }}</b>
+            <span>{{ dep.code }} · {{ dep.default_copay_percentage }}% co-pay</span>
+        </div>
+        {% empty %}
+        <p class="empty">No departments added.</p>
+        {% endfor %}
+    </section>
+</div>
+{% endblock %}
+

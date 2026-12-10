@@ -52,8 +52,12 @@ class Department(models.Model):
 
 # doctor specialization model
 class Specialization(models.Model):
+    department = models.ForeignKey(Department,on_delete=models.CASCADE,null=True)
     specialization = models.CharField(max_length=100, unique=True)
     _active = models.BooleanField(default=True)
+
+    def __str__(self):
+        return self.specialization
 
 
 # doctor profile model
