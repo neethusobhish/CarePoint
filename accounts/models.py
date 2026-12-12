@@ -2,8 +2,8 @@ import re
 
 from django.db import models
 from django.contrib.auth.models import AbstractUser
-from django.contrib.auth.models import User
 from django.core.exceptions import ValidationError
+from django.utils import timezone
 
 # Create your models here.
 
@@ -20,8 +20,11 @@ class CustomUser(AbstractUser):
         ('meddical coder','Medical coder')
     )
 
-    role = models.CharField(choices=ROLE_CHOICES, default='admin')
+    role = models.CharField(max_length=20, choices=ROLE_CHOICES, default='admin')
 
+    @property
+    def display_name(self):
+        return self.get_full_name().strip() or self.username
 
 # validate emirates id
 def validate_emirates_id(value):
@@ -49,6 +52,10 @@ class Department(models.Model):
     def __str__(self):
         return self.name
 
+    @property
+    def active(self):
+        return self._active
+
 
 # doctor specialization model
 class Specialization(models.Model):
@@ -56,6 +63,10 @@ class Specialization(models.Model):
     specialization = models.CharField(max_length=100, unique=True)
     _active = models.BooleanField(default=True)
 
+    @property
+    def active(self):
+        return self._active
+    
     def __str__(self):
         return self.specialization
 
@@ -118,11 +129,60 @@ class Booking(models.Model):
     status = (
         ('pending','pending'),
         ('approved','approved'),
-        ('rejected','rejected')
+        ('rejected','rejected'),
+        ('checked_in','checked_in'),
+        ('completed','completed'),
+        ('cancelled','cancelled')
     )
 
     patient = models.ForeignKey(CustomUser,on_delete=models.CASCADE,related_name='patient_data')
     doctor = models.ForeignKey(CustomUser,on_delete=models.CASCADE,related_name='doctor_data')
     symptoms = models.TextField()
     date = models.DateField()
-    book_status = models.CharField(choices=status,default='pending')
+    book_status = models.CharField(max_length=20, choices=status,default='pending')
+    # added for the reception desk
+    appointment_time = models.TimeField(null=True, blank=True)
+    checked_in_at = models.DateTimeField(null=True, blank=True)
+    notes = models.TextField(blank=True, null=True)
+    created_by = models.ForeignKey(CustomUser, on_delete=models.SET_NULL, null=True, related_name='created_bookings',blank=True)
+
+    def __str__(self):
+        return f'{self.patient.username} - {self.doctor.username} - {self.date}'
+
+
+# receptionist profile model
+class ReceptionistProfile(models.Model):
+    SHIFT_CHOICES = (
+        ('morning', 'Morning(7 AM - 3 PM)'),
+        ('evening', 'Evening(3 PM - 11 PM)'),
+        ('night', 'Night(11 PM - 7 AM)'),
+    )
+    user = models.OneToOneField(CustomUser,on_delete=models.CASCADE)
+    employee_id = models.CharField(max_length=20, unique=True)  
+    phone = models.CharField(max_length=15, null=True)
+    desk_number = models.CharField(max_length=10, null=True)
+    department = models.ForeignKey(Department,on_delete=models.SET_NULL,null=True,blank=True)
+    joined_on = models.DateField(default=timezone.localdate)
+    profile_pic = models.ImageField(upload_to='receptionists',null=True,blank=True)
+    shift = models.CharField(max_length=10, choices=SHIFT_CHOICES, null=True)
+
+    def __str__(self):
+        return f'{self.user.username} - {self.employee_id}'
+
+
+# prescription model
+class Prescription(models.Model):
+    booking = models.ForeignKey(Booking, on_delete=models.CASCADE, related_name='prescriptions')
+    doctor = models.ForeignKey(CustomUser, on_delete=models.CASCADE, related_name='issued_prescriptions')
+    patient = models.ForeignKey(CustomUser, on_delete=models.CASCADE, related_name='received_prescriptions')
+    diagnosis = models.TextField()
+    medicines = models.TextField(help_text="Enter each medicine on a new line with strength and dosage")
+    instructions = models.TextField(help_text="Enter any special instructions for the patient")
+    follow_up_date = models.DateField(null=True, blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ['-created_at']
+
+    def __str__(self):
+        return f'Prescription for {self.patient.username} -{self.created_at.strftime("%Y-%m-%d %H:%M")}'
